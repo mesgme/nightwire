@@ -9,7 +9,7 @@ Every task, in this order:
 1. Check the exchange for an open handoff addressed to you, and commit your claim of the brief.
 2. Start each helper with an exact scope, and give each worker its own worktree.
 3. Commit each record when you write it: each review request, each verdict, the operator's decision and the final receipt. Don't save them for the end.
-4. Merge, push, deploy or publish only after the operator approves the exact commit ID and destination.
+4. Push, deploy or publish only after the operator approves the exact commit ID and destination. Merge a pull request you opened once its CI passes on the head you checked (`gh pr merge <n> --match-head-commit <sha>`), unless the merge itself deploys or publishes: then it needs that approval too.
 5. End the helpers you started when their part is done: a reviewer once its verdict is recorded, a worker once its worktree is merged or abandoned. Run `hc kill <t>`, then `hc rm <t>`. If `hc kill` is blocked (Copilot's shell check reads it as the system `kill`), do not stop the helper another way (no `kill <PID>`): list its address in your report, and the operator ends it. A helper also ends when you end.
 6. Before you report done, run `git status` in the exchange. Nothing you wrote should be uncommitted.
 
